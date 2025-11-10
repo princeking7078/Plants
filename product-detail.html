@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plants-detail Page</title>
+  <link rel="icon"
+    href="https://res.cloudinary.com/dszy67wp5/image/upload/v1753527438/ChatGPT_Image_Jul_26_2025_04_13_53_PM_rwtuqx.png"
+    type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link rel="stylesheet" href="product-detail.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <!-- Logo -->
+      <a href="index.html">
+        <img
+          src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753528745/ChatGPT_Image_Jul_26_2025_04_09_12_PM_uzuhjd.png"
+          class="logo" alt="Grow Plants Logo">
+      </a>
+
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products...">
+        <button id="searchBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+        <div id="suggestions"></div>
+
+      </div>
+
+
+      <!-- Menu Items -->
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="menu-item dropdown">
+          <a href="pots.html">Pots & Planters <span class="arrow"></span></a>
+        </li>
+
+        <li><a href="products.html">Plants</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Icons -->
+      <div class="nav-icons">
+        <a href="cart.html">
+          <img src="https://img.icons8.com/ios-glyphs/30/000000/shopping-cart.png" alt="Cart" />
+        </a>
+        <a href="my account.html">
+          <img src="https://img.icons8.com/ios-glyphs/30/000000/user.png" alt="Profile" onclick="openProfile()"
+            style="cursor:pointer;" />
+        </a>
+
+        <!-- 🌙 Dark Mode Toggle Icon -->
+        <img src="https://img.icons8.com/ios-glyphs/30/000000/moon-symbol.png" id="themeToggle" alt="Dark Mode"
+          style="cursor:pointer;" />
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="product-main">
+    <!-- Product Images -->
+    <div class="product-images">
+      <div class="main-image">
+        <img id="main-img" src="" alt="Product Image">
+        <button class="prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="thumbnail-list" id="thumbnails"></div>
+    </div>
+
+    <!-- Product Info -->
+    <section class="product-info">
+      <h1></h1>
+      <p class="description"></p>
+      <p class="price"></p>
+
+      <!-- ✅ NEW: Size Display -->
+      <div class="plant-size">
+        <p><strong>Size:</strong> <span id="plant-size"></span></p>
+      </div>
+      <div class="quantity-addcart">
+        <div class="quantity">
+          <button class="dec">-</button>
+          <input type="number" value="1" min="1" max="99">
+          <button class="inc">+</button>
+        </div>
+        <button class="add-to-cart-btn">Add to Cart</button>
+        <button class="buy-now-btn">Buy Now</button>
+      </div>
+  </main>
+  </section>
+  <!-- ✅ Plant Care Details -->
+  <div class="plant-care">
+    <h1>🌱 Plant Care Guide</h1>
+    <div class="care-details">
+
+      <div class="care-item">
+        <details>
+          <summary>
+            <h4>☀️ Light Requirements</h4>
+          </summary>
+          <p id="care-light">Loading...</p>
+        </details>
+      </div>
+
+      <div class="care-item">
+        <details>
+          <summary>
+            <h4>💧 Watering Instructions</h4>
+          </summary>
+          <p id="care-watering">Loading...</p>
+        </details>
+      </div>
+
+      <div class="care-item">
+        <details>
+          <summary>
+            <h4>🌡️ Temperature Range</h4>
+          </summary>
+          <p id="care-temperature">Loading...</p>
+        </details>
+      </div>
+
+      <div class="care-item">
+        <details>
+          <summary>
+            <h4>💨 Humidity Needs</h4>
+          </summary>
+          <p id="care-humidity">Loading...</p>
+        </details>
+      </div>
+
+      <div class="care-item">
+        <details>
+          <summary>
+            <!-- <img src="icons/fertilizer.png" alt="Fertilizer Icon" class="care-icon"> -->
+            <h4>🌾Fertilizer Schedule</h4>
+          </summary>
+          <p id="care-fertilizer">Loading...</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Related Products -->
+  <section class="related-products">
+    <h3>Related Products</h3>
+    <ul class="related-list"></ul>
+  </section>
+  <div id="customAlert" class="custom-alert">✅ Thanks! Your product has been added to the cart.</div>
+
+
+  <!-- Main Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-section">
+        <h3>GrowPlants</h3>
+        <p>Bringing the future of gardening to your home with technology-enhanced plants and accessories.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">Plants</a></li>
+          <li><a href="pots.html">Pots</a></li>
+          <li><a href="index.html">Seeds</a></li>
+          <li><a href="index.html">Gardening Tools</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Newsletter Signup -->
+      <div class="footer-section">
+        <h3>Nursery</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html">Careers</a></li>
+          <li><a href="index.html">Sustainability</a></li>
+          <li><a href="index.html">Press</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="footer-section">
+        <h3>Connect with Us</h3>
+        <ul>
+          <li><a href="contact.html">Support</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="contact.html">Store Locator</a></li>
+        </ul>
+
+        <div class="social-icons">
+          <a href="https://www.instagram.com/grow_plants56/"><img
+              src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+          <a href="https://chat.whatsapp.com/FEpVLjc4w3V04pqYpfzCfJ?mode=ac_t">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 Bala Ji Nursery. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="plants-data.js"></script>
+  <script src="pots-data.js"></script>
+  <script src="product-detail.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+<script>
+</script>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products - GrowPlants (Mixed)</title>
+    <link rel="icon"
+        href="https://res.cloudinary.com/dszy67wp5/image/upload/v1753527438/ChatGPT_Image_Jul_26_2025_04_13_53_PM_rwtuqx.png"
+        type="image/png">
+    <link rel="stylesheet" href="mix-product.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <!-- Logo -->
+            <a href="index.html">
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753528745/ChatGPT_Image_Jul_26_2025_04_09_12_PM_uzuhjd.png"
+                    class="logo" alt="Grow Plants Logo">
+            </a>
+
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div id="suggestions"></div>
+
+            </div>
+
+
+            <!-- Menu Items -->
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="menu-item dropdown">
+                    <a href="pots.html">Pots & Planters <span class="arrow"></span></a>
+                </li>
+
+                <li><a href="products.html">Plants</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Icons -->
+            <div class="nav-icons">
+                <a href="cart.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/000000/shopping-cart.png" alt="Cart" />
+                </a>
+                <a href="my account.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/000000/user.png" alt="Profile"
+                        onclick="openProfile()" style="cursor:pointer;" />
+                </a>
+
+                <!-- 🌙 Dark Mode Toggle Icon -->
+                <img src="https://img.icons8.com/ios-glyphs/30/000000/moon-symbol.png" id="themeToggle" alt="Dark Mode"
+                    style="cursor:pointer;" />
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container">
+        <header style="margin-bottom:14px">
+            <h1 style="margin:0 0 6px 0;color:var(--green)">All Products</h1>
+            <p id="searchInfo" style="margin:0;color:#666">Showing plants & pots</p>
+        </header>
+
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="plant">Plants</button>
+                <button class="filter-btn" data-filter="pot">Pots & Planters</button>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="relevance">Sort: Relevance</option>
+                        <option value="price-low">Price: Low → High</option>
+                        <option value="price-high">Price: High → Low</option>
+                        <option value="name">Name: A → Z</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultsContainer">
+            <div id="loading" class="loading" style="display:none">Searching…</div>
+            <div id="noResults" class="no-results" style="display:none">No products found. Try different keywords.</div>
+            <div id="resultsGrid" class="results-grid"></div>
+        </section>
+    </main>
+
+    <footer style="text-align:center;padding:20px 0;color:#777">© 2025 Baja Ji Nursery</footer>
+
+    <script src="plants-data.js"></script>
+    <script src="pots-data.js"></script>
+    <script>
+        (function () {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const resultsGrid = document.get - 0 - ById('resultsGrid');
+            const loadingEl = document.getElementById('loading');
+            const noResultsEl = document.getElementById('noResults');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const sortSelect = document.getElementById('sortSelect');
+            const searchInfo = document.getElementById('searchInfo');
+
+            const allProducts = []; // normalized products
+            let currentResults = [];
+            let currentFilter = 'all';
+
+            function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+            // push plant value with explicit key (slug)
+            function pushPlantWithKey(key, p) {
+                allProducts.push({
+                    id: key,                   // IMPORTANT: keep original slug as id
+                    name: p.name || p.title || 'Untitled',
+                    price: Number(p.price || 0),
+                    images: Array.isArray(p.images) ? p.images : (p.image ? (Array.isArray(p.image) ? p.image : [p.image]) : []),
+                    description: p.desc || p.description || '',
+                    type: 'plant',
+                    raw: p
+                });
+            }
+
+            // push pot with explicit key and first-price extraction
+            function pushPotWithKey(key, p) {
+                let price = 0;
+                if (p.prices && typeof p.prices === 'object') {
+                    const firstVal = Object.values(p.prices)[0];
+                    price = Number(firstVal || 0);
+                } else {
+                    price = Number(p.price || 0);
+                }
+                allProducts.push({
+                    id: key, // keep original slug key
+                    name: p.name || p.title || 'Untitled',
+                    price: price,
+                    images: Array.isArray(p.image) ? p.image : (p.images ? (Array.isArray(p.images) ? p.images : [p.images]) : []),
+                    description: p.desc || p.description || '',
+                    type: 'pot',
+                    raw: p
+                });
+            }
+
+            // Prepare products: IMPORTANT: use Object.entries so we keep keys (slugs)
+            function prepareProducts() {
+                // Plants: try multiple possible variable names, but always use Object.entries to preserve keys
+                if (typeof plantproducts !== 'undefined' && typeof plantproducts === 'object') {
+                    Object.entries(plantproducts).forEach(([key, p]) => pushPlantWithKey(key, p));
+                } else if (typeof plantProducts !== 'undefined' && typeof plantProducts === 'object') {
+                    Object.entries(plantProducts).forEach(([key, p]) => pushPlantWithKey(key, p));
+                } else if (typeof plantsData !== 'undefined' && Array.isArray(plantsData)) {
+                    // if plantsData is an array (no keys), try to use slug inside each item or fallback to index-based id
+                    plantsData.forEach((p, idx) => {
+                        const key = p.slug || p.id || `plant-${idx}`;
+                        pushPlantWithKey(key, p);
+                    });
+                } else if (typeof plants !== 'undefined' && typeof plants === 'object') {
+                    Object.entries(plants).forEach(([key, p]) => pushPlantWithKey(key, p));
+                }
+
+                // Pots: many files name this variable 'products' (object map)
+                if (typeof products !== 'undefined' && typeof products === 'object') {
+                    Object.entries(products).forEach(([key, p]) => pushPotWithKey(key, p));
+                } else if (typeof potsData !== 'undefined' && Array.isArray(potsData)) {
+                    potsData.forEach((p, idx) => {
+                        const key = p.slug || p.id || `pot-${idx}`;
+                        pushPotWithKey(key, p);
+                    });
+                } else if (typeof pots !== 'undefined' && typeof pots === 'object') {
+                    Object.entries(pots).forEach(([key, p]) => pushPotWithKey(key, p));
+                }
+                // ensure numeric price
+                allProducts.forEach(x => x.price = Number(x.price || 0));
+            }
+
+            function showLoading() { loadingEl.style.display = 'block'; resultsGrid.style.display = 'none'; noResultsEl.style.display = 'none'; }
+            function hideLoading() { loadingEl.style.display = 'none'; resultsGrid.style.display = 'grid'; }
+
+            function searchAndRender(query) {
+                showLoading();
+                setTimeout(() => {
+                    const q = (query || '').toString().trim().toLowerCase();
+                    if (!q) currentResults = allProducts.slice();
+                    else {
+                        currentResults = allProducts.filter(p => {
+                            const inName = p.name.toLowerCase().includes(q);
+                            const inDesc = (p.description || '').toLowerCase().includes(q);
+                            return inName || inDesc;
+                        }).map(p => {
+                            let score = 0;
+                            if (p.name.toLowerCase().startsWith(q)) score += 10;
+                            if (p.name.toLowerCase().includes(q)) score += 5;
+                            if ((p.description || '').toLowerCase().includes(q)) score += 2;
+                            return { ...p, relevanceScore: score };
+                        }).sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0));
+                    }
+                    applySorting();
+                    hideLoading();
+                }, 100);
+            }
+
+            function renderResults(list) {
+                resultsGrid.innerHTML = '';
+                if (!list || list.length === 0) {
+                    noResultsEl.style.display = 'block';
+                    resultsGrid.style.display = 'none';
+                    return;
+                }
+                noResultsEl.style.display = 'none';
+                resultsGrid.style.display = 'grid';
+
+                list.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    const img = p.images && p.images.length ? p.images[0] : 'https://via.placeholder.com/600x400?text=No+Image';
+
+                    card.innerHTML = `
+        <img src="${img}" alt="${escapeHtml(p.name)}" loading="lazy">
+        <div class="body">
+         
+          <h3 class="name">${escapeHtml(p.name)}</h3>
+          <div class="desc">${escapeHtml(p.description || '')}</div>
+          <div class="price-row">
+            <div class="price">₹${Number(p.price).toLocaleString()}</div>
+            <div style="font-size:12px;color:#666">${p.type.toUpperCase()}</div>
+          </div>
+        </div>`;
+
+                    // IMPORTANT: use the original slug key (p.id) when building the detail URL
+                    card.addEventListener('click', () => {
+                        // choose detail page based on type (your project uses product-detail.html and/or separate pages)
+                        // I'm using product-detail.html for both and passing type param, because product-detail.js checks global plantproducts or potsproducts on that page.
+                        // If you have separate plants-detail.html and pots-detail.html, change detailPage accordingly.
+                        const detailPage = (p.type === 'plant') ? 'product-detail.html' : 'pots-detail.html';
+                        const url = `${detailPage}?id=${encodeURIComponent(p.id)}&type=${encodeURIComponent(p.type)}`;
+                        // navigate
+                        window.location.href = url;
+                    });
+
+                    resultsGrid.appendChild(card);
+                });
+            }
+
+            function applyFiltersAndRender() {
+                let list = currentResults.slice();
+                if (currentFilter !== 'all') list = list.filter(p => p.type === currentFilter);
+                renderResults(list);
+            }
+
+            function applySorting() {
+                const val = sortSelect.value;
+                let list = currentResults.slice();
+                switch (val) {
+                    case 'price-low': list.sort((a, b) => a.price - b.price); break;
+                    case 'price-high': list.sort((a, b) => b.price - a.price); break;
+                    case 'name': list.sort((a, b) => a.name.localeCompare(b.name)); break;
+                    case 'relevance':
+                    default: list.sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0)); break;
+                }
+                currentResults = list;
+                applyFiltersAndRender();
+            }
+
+            // INIT
+            prepareProducts();
+            searchInfo.textContent = `Showing ${allProducts.length} items ( plants & pots)`;
+            currentResults = allProducts.slice();
+            renderResults(currentResults);
+
+            // Events
+            searchBtn.addEventListener('click', () => searchAndRender(searchInput.value));
+            searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); searchAndRender(searchInput.value); } });
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter || 'all';
+                    applyFiltersAndRender();
+                });
+            });
+
+            sortSelect.addEventListener('change', () => applySorting());
+
+            // URL filter support (optional)
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            if (filterParam) {
+                currentFilter = filterParam;
+                filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === filterParam));
+                applyFiltersAndRender();
+            }
+
+            // expose for debug
+            window._mixedAllProducts = allProducts;
+            window._mixedCurrentResults = currentResults;
+
+        })(); 
+    </script>
+
+    <script src="script.js"></script>
+    <script src="product-detail.js"></script>
+    <script src="pots-detail.js"></script>
+</body>
+
+</html>

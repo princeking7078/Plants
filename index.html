@@ -1,0 +1,820 @@
+<!-- 1. Home Page (Welcome Page) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowPlants</title>
+    <link rel="icon"
+        href="https://res.cloudinary.com/dszy67wp5/image/upload/v1753527438/ChatGPT_Image_Jul_26_2025_04_13_53_PM_rwtuqx.png"
+        type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Delivery Banner -->
+    <div class="delivery-banner">
+        <div class="banner-content">
+            <div class="banner-scroll">
+                <div class="banner-items">
+                    <span class="banner-item">Home Delivery Available Only in Sonipat <span class="info-icon"><span
+                                class="tooltip"><strong>Sonipat</strong></span></span></span>
+                    <span class="banner-item">Free Delivery on Orders ₹499+ / Fast & Reliable Service <span
+                            class="info-icon"><span class="tooltip"><strong>Sonipat</strong></span></span></span>
+                    <span class="banner-item">We offer same-day or next-day delivery within Sonipat. <span
+                            class="info-icon"><span class="tooltip"><strong>Sonipat</strong></span></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <!-- Logo -->
+            <a href="index.html">
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753528745/ChatGPT_Image_Jul_26_2025_04_09_12_PM_uzuhjd.png"
+                    class="logo" alt="Grow Plants Logo">
+            </a>
+
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div id="suggestions"></div>
+
+            </div>
+
+
+            <!-- Menu Items -->
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="menu-item dropdown">
+                    <a href="pots.html">Pots & Planters <span class="arrow"></span></a>
+                </li>
+
+                <li><a href="products.html">Plants</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Icons -->
+            <div class="nav-icons">
+                <a href="cart.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/064E3B/shopping-cart.png" alt="Cart" />
+
+                </a>
+                <a href="my account.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/064E3B/user.png" alt="Profile"
+                        onclick="openProfile()" style="cursor:pointer;" />
+                </a>
+
+                <!-- 🌙 Dark Mode Toggle Icon -->
+                <img src="https://img.icons8.com/ios-glyphs/30/064E3B/moon-symbol.png" id="themeToggle" alt="Dark Mode"
+                    style="cursor:pointer;" />
+            </div>
+
+        </nav>
+    </header>
+
+
+
+
+    <!-- Search Grid Results -->
+    <div class="section-results">
+        <div id="results" style="margin-top:20px;"></div>
+    </div>
+
+
+    <!-- <section class="hero"></section> -->
+
+    <!-- mis part -->
+    <div class="mid-container">
+        <!-- Hero Section -->
+        <header class="mid">
+            <!-- <div class="mid-image">
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1756528117/ChatGPT_Image_Aug_30_2025_09_52_23_AM_lqp5ei.png"
+                    alt="Large Plant">
+            </div> -->
+            <div class="mid-content">
+                <h1>Find The Best Plant for Your Home</h1>
+                <p>Explore our wide variety of beautiful and healthy plants.
+                    Discover our futuristic plant collection that combines nature's beauty with modern technology
+                    for
+                    the perfect green
+                    space.
+                </p>
+                <a href="mix-data.html"><button class="shop-now-btn">Shop Now</button></a>
+            </div>
+            <div class="plant-preview" onclick="seePlants()"></div>
+        </header>
+
+        <!-- Shop Collection -->
+        <section class="shop-collection">
+            <div class="collection-item" onclick="seePlants()">
+                <h1>Ourdoor Plants</h1>
+                <p></p>
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753274322/ChatGPT_Image_Jul_23_2025_06_03_15_PM_1_dmcsst.png"
+                    alt="Collection Plant">
+                <div class="see">
+                    <h5 class="see-all">See All</h5>
+                </div>
+            </div>
+            <div class="discount-item" onclick="seePlants()">
+                <h1>Indoor Plants</h1>
+                <p></p>
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753272631/ChatGPT_Image_Jul_23_2025_05_35_00_PM_2_hlz8sj.png"
+                    alt="Indoor plants">
+                <div class="see">
+                    <h5 class="see-all">See All</h5>
+                </div>
+            </div>
+
+            <a href="pots.html" class="discount-item">
+                <h1>Pots & Planter</h1>
+                <p></p>
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753273112/ChatGPT_Image_Jul_23_2025_05_43_33_PM_1_cn6brv.png"
+                    alt="Pots">
+                <div class="see">
+                    <h5 class="see-all">See All</h5>
+                </div>
+            </a>
+
+        </section>
+
+
+        <!-- Best Sellers -->
+        <section class="best-sellers">
+            <h2>Best Sellers</h2>
+            <div class="slider-container">
+                <div class="product-grid">
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/71iW6b8PTIL._SX569_.jpg" alt="Money-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Money Plant</p>
+                            <div class="price">
+                                ₹58 <del>₹130</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://www.ugaoo.com/cdn/shop/files/DSC_0103_1.jpg?v=1744964539&width=750"
+                            alt="arica-palm">
+                        <div class="btn-content">
+                            <p class="card-title">Arica Palm</p>
+                            <div class="price">
+                                ₹99 <del>₹150</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753275961/generated-image_a8oywx.png"
+                            alt="Tulsi">
+                        <div class="btn-content">
+                            <p class="card-title">Tulsi</p>
+                            <div class="price">
+                                ₹29<del>₹49</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/51lp9YQ87jL._AC_UL320_.jpg" alt="Snake Plant">
+                        <div class="btn-content">
+                            <p class="card-title">Snake Plant</p>
+                            <div class="price">
+                                ₹49 <del>₹110</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753288877/1000069302_cm7lq6.jpg"
+                            alt="Rose">
+                        <div class="btn-content">
+                            <p class="card-title">Rose Plant</p>
+                            <div class="price">
+                                ₹109 <del>₹399</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://littleveggiepatchco.com.au/cdn/shop/files/marigold_1.jpg?v=1706473798"
+                            alt="Marigold-Plant">
+                        <div class="btn-content">
+                            <p class="card-title">Marigold Plant</p>
+                            <div class="price">
+                                ₹109 <del>₹399</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+
+
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/61bfaK6hWpL._SX569_.jpg" alt="spider-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Spider Plant</p>
+                            <div class="price">
+                                ₹69 <del>₹150</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://nurserylive.com/cdn/shop/products/nurserylive-rubber-tree-rubber-plant-ficus-elastica-small-plant-819163_600x600.jpg?v=1751717872"
+                            alt="Rubber-plant-black">
+                        <div class="btn-content">
+                            <p class="card-title">Rubber plant black</p>
+                            <div class="price">
+                                ₹119 <del>₹199</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/61xreWtQL6L._SX569_.jpg" alt="mogra-flower-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Mogra Flower Plant</p>
+                            <div class="price">
+                                ₹109 <del>₹292</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/61RQNJpqm6L._SX679_.jpg" alt="croton-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Croton Plants</p>
+                            <div class="price">
+                                ₹109 <del>₹230</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/51JhiWXKswL._AC_SX679_.jpg"
+                            alt="red-hibiscus-plant-live-seedling-rooted">
+                        <div class="btn-content">
+                            <p class="card-title">Red Hibiscus Plants</p>
+                            <div class="price">
+                                ₹109 <del>₹150</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/61toWc5U8rL.jpg"
+                            alt="parijaat-harsingar-medicinal-night-flowering-ornamental">
+                        <div class="btn-content">
+                            <p class="card-title">Parijaat Harsingar</p>
+                            <div class="price">
+                                ₹109 <del>₹250</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://www.ugaoo.com/cdn/shop/products/GroPot_86c3ca27-89d2-4c0d-9e08-2f50add72276.jpg?v=1755584506&width=750"
+                            alt="aglaonema-pink-beauty-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Aglaonema Pink Beauty Plant</p>
+                            <div class="price">
+                                ₹159 <del>₹499</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://www.ugaoo.com/cdn/shop/products/GroPot.jpg?v=1758694505&width=750"
+                            alt="peace-lily-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Peace Lily Plant</p>
+                            <div class="price">
+                                ₹159 <del>₹250</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/51n0fa4c-iL.jpg" alt="jade-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Jade Plant</p>
+                            <div class="price">
+                                ₹109 <del>₹199</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <span class="badge"></span>
+                        <img src="https://m.media-amazon.com/images/I/61lr8yXmomL._SL1000_.jpg"
+                            alt="cappl-crassula-ovata-jade-plant">
+                        <div class="btn-content">
+                            <p class="card-title">Crassula plant</p>
+                            <div class="price">
+                                ₹59 <del>₹99</del>
+                            </div>
+                            <button class="btn-product" type="button">View Product</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn left" onclick="scrollSlider(-1)">&#10094;</button>
+                <button class="slider-btn right" onclick="scrollSlider(1)">&#10095;</button>
+                <div class="slider-indicators"></div>
+            </div>
+        </section>
+
+        <!-- Shop by Category -->
+        <section class="shop-by-category">
+            <h2>Indoor Flowering Plants</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://www.ugaoo.com/cdn/shop/products/GroPot.jpg?v=1752582658&width=750"
+                        alt="peace-lily">
+                    <div class="btn-content">
+                        <p class="card-title">Peace lily Plant</p>
+                        <div class="price">
+                            ₹299 <del>₹399</del>
+                        </div>
+                        <button class="btn-product" type="button">View Product</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://www.ugaoo.com/cdn/shop/files/DSC_1048.jpg?v=1748850924&width=750"
+                        alt="anthurium-red-plant">
+                    <div class="btn-content">
+                        <p class="card-title">Anthurium Red Plant</p>
+                        <div class="price">
+                            ₹399 <del>₹999</del>
+                        </div>
+                        <button class="btn-product" type="button">View Product</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://www.ugaoo.com/cdn/shop/files/medium2-797.jpg?v=1703154419&width=750"
+                        alt="ixora-rugmini-plant-pink">
+                    <div class="btn-content">
+                        <p class="card-title">Poinsettia Pink Plant </p>
+                        <div class="price">
+                            ₹349 <del>₹1399</del>
+                        </div>
+                        <button class="btn-product" type="button">View Product</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://www.ugaoo.com/cdn/shop/products/GroPot_a8fd0345-9ed7-4838-80f7-53964632fd63.jpg?v=1696411817&width=750"
+                        alt="Ixora (Rugmini) Plant - Pink">
+                    <div class="btn-content">
+                        <p class="card-title">Ixora(Rugmini) Plant - Pink</p>
+                        <div class="price">
+                            ₹289 <del>₹999</del>
+                        </div>
+                        <button class="btn-product" type="button">View Product</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bringing Nature -->
+
+        <!-- ✅ NEW DYNAMIC SECTION -->
+        <section class="section-white" id="dynamic-plants-section">
+            <div class="section-header">
+                <h2>A Plant For Every Space</h2>
+                <a href="products.html" class="view-all"></a>
+            </div>
+            <!-- JavaScript will fill this automatically -->
+        </section>
+
+        <!-- Pots Section -->
+
+        <div class="section-header">
+            <h2>Featured Pots & Planters</h2>
+            <a href="pots.html"></a>
+        </div>
+
+        <div class="pots-grid">
+            <div class="pot-card" data-product-id="Normal-plastic-Planter-red">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/81dK1xvkp2L._UF1000,1000_QL80_FMwebp_.jpg"
+                        alt="Normal plastic Planter red">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Normal Plastic Planter - red</p>
+                    <div class="price">
+                        ₹39 <del>₹79</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="Mega-pot-white">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/51xKq61Tq5L._SX569_.jpg" alt="Mega-pot white">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Mega-pot white</p>
+                    <div class="price">
+                        ₹59 <del>₹99</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="Tower-Planter ">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/71TKv00-x8L._SX679_.jpg" alt="Tower Planter ">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Tower Planter</p>
+                    <div class="price">
+                        ₹199 <del>₹269</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="Sunlight-planter">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/81bzJ20RkCL._SX569_.jpg" alt="Sunlight planter">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Sunlight Planter</p>
+                    <div class="price">
+                        ₹149 <del>₹199</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="TechHark-planter">
+                <div class="img-shine-wrapper">
+                    <img src="https://rukminim1.flixcart.com/image/461/461/xif0q/plant-container-set/u/m/v/5-plant-con-norvium-original-imah33rt9yzhvupa.jpeg?q=90"
+                        alt="TechHark planter">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">TechHark planter</p>
+                    <div class="price">
+                        ₹59 <del>₹149</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="PlantsHub-planter">
+                <div class="img-shine-wrapper">
+                    <img src="https://rukminim1.flixcart.com/image/461/461/xif0q/plant-container-set/n/8/2/6-square-sterling03-meepo-original-imahfmaqpgktgtj6.jpeg?q=90"
+                        alt="PlantsHub planter">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">PlantsHub planter</p>
+                    <div class="price">
+                        ₹29 <del>₹49</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="Kishti-Window-Planters">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/71SipyqWWpL._SX569_.jpg" alt="Kishti Window Planters">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Kishti Window Planters</p>
+                    <div class="price">
+                        ₹379 <del>₹549</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+
+            <div class="pot-card" data-product-id="Megapot-New-planter">
+                <div class="img-shine-wrapper">
+                    <img src="https://m.media-amazon.com/images/I/812ajUvFYyL._SL1500_.jpg" alt="Megapot New planter">
+                </div>
+                <div class="btn-content">
+                    <p class="card-title">Megapot New Planter</p>
+                    <div class="price">
+                        ₹119 <del>₹149</del>
+                    </div>
+                    <button class="btn-product" type="button">View Product</button>
+                </div>
+            </div>
+        </div>
+        </section>
+        <!-- end mid part -->
+
+
+
+        <!-- FAQ Section -->
+        <section class="faq" id="faq">
+            <h2>Frequently Asked Questions ?</h2>
+            <details>
+                <summary>Why are my houseplants getting brown tips on their leaves?</summary>
+                <p>This is generally an indication of poor watering habits. The best way to water your online plant is
+                    to
+                    thoroughly flush
+                    it until water runs freely out the drainage holes. Shallow watering can cause browning of tips.</p>
+            </details>
+            <details>
+                <summary>How do I use the self-watering pot?</summary>
+                <p>Water as you usually water from the top. In the case of the Self Watering Planter from plant online
+                    shopping, excess
+                    water will get stored in the reservoir below, the soil then absorbs water via capillary action and
+                    the
+                    plants get water
+                    as and when required.</p>
+            </details>
+            <details>
+                <summary>Why is my plant not growing? / How do I boost my plant’s growth?</summary>
+                <p>You can use an organic fertilizer like seaweed extract (Plan-tonic) or cow manure every two weeks to
+                    boost the growth of
+                    the plant. Also, make sure you clean the leaves with a damp towel once in a while to clear the dust
+                    and
+                    examine closely
+                    for any pests.</p>
+            </details>
+            <details>
+                <summary>Why is my plant not flowering?</summary>
+                <p>Nutrient deficiency can be a major reason for the nonflowering of plants. Below are some basic tips
+                    you
+                    need to follow
+                    to encourage flowering while deciding to buy plant online: 1. Use rich soil. Soil that is light and
+                    rich
+                    in compost or
+                    manure provides plenty of nutrients constantly to the plants. 2. Remove the old faded or dried out
+                    flowers as they
+                    consume the energy requirement for new flowers 3. Fertilize the plants with a good organic
+                    fertilizer
+                    like cow manure
+                    every 14 days 4. Do mulching every month and provide proper watering</p>
+            </details>
+            <details>
+                <summary>How do I take care of succulents?</summary>
+                <p>Make sure your succulents from an online nursery get enough light. Water according to the season and
+                    most
+                    importantly
+                    avoid overwatering as succulents are hardy plants. Water the soil directly without letting water
+                    stagnate on succulents.
+                    Use a potting mix with good drainage meaning so that water is not retained in the soil for long.</p>
+            </details>
+        </section>
+
+        <section class="service">
+            <h2>What We Do ?</h2>
+            <div class="services">
+                <div class="service-box">Sale of Indoor & Outdoor Plants</div>
+                <div class="service-box">Growing Plants from Seeds</div>
+                <div class="service-box">Plant Care</div>
+                <div class="service-box">Pot Replacement & Decoration</div>
+                <div class="service-box">Garden Care & Maintenance</div>
+                <div class="service-box">Plant Growth Tips & Guidance</div>
+            </div>
+        </section>
+
+
+
+        <!-- Main Footer Section -->
+        <footer class="footer">
+            <div class="footer-container">
+
+                <div class="footer-section">
+                    <h3>GrowPlants</h3>
+                    <p>Bringing the future of gardening to your home with technology-enhanced plants and accessories.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="products.html">Plants</a></li>
+                        <li><a href="pots.html">Pots</a></li>
+                        <li><a href="index.html">Seeds</a></li>
+                        <li><a href="index.html">Gardening Tools</a></li>
+
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div class="footer-section">
+                    <h3>Nursery</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="about.html">Careers</a></li>
+                        <li><a href="index.html">Sustainability</a></li>
+                        <li><a href="index.html">Press</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="footer-section">
+                    <h3>Connect with Us</h3>
+                    <ul>
+                        <li><a href="contact.html">Support</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="contact.html">Store Locator</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/grow_plants56/"><img
+                                src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+                        <a href="https://chat.whatsapp.com/FEpVLjc4w3V04pqYpfzCfJ?mode=ac_t">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                                alt="WhatsApp"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy;2025 Bala Ji Nursery. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- ✅ REPLACE ALL SCRIPTS AT BOTTOM OF index.html WITH THIS -->
+
+        <script src="plants-data.js"></script>
+        <script src="pots-data.js"></script>
+        <script src="products.js"></script>
+        <script src="script.js" defer></script>
+
+        <!-- ✅ DYNAMIC PLANTS RENDERER -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                setTimeout(() => {
+                    renderIndexPlants();
+                }, 250);
+            });
+
+            function renderIndexPlants() {
+                if (typeof plantproducts === 'undefined') {
+                    console.error('❌ plantproducts not found for index.html section');
+                    return;
+                }
+
+                console.log('✅ Rendering dynamic plants section on index.html');
+
+                const section = document.querySelector('#dynamic-plants-section');
+
+                if (!section) {
+                    console.error('❌ #dynamic-plants-section not found!');
+                    return;
+                }
+
+                const products = Object.entries(plantproducts).slice(0, 16);
+                const productsPerGrid = 4;
+                const gridsNeeded = Math.ceil(products.length / productsPerGrid);
+
+                const existingGrids = section.querySelectorAll('.best-selling-grid');
+                existingGrids.forEach(grid => grid.remove());
+
+                const grids = [];
+                for (let i = 0; i < gridsNeeded; i++) {
+                    const grid = document.createElement('div');
+                    grid.className = 'best-selling-grid';
+                    section.appendChild(grid);
+                    grids.push(grid);
+                }
+
+                let currentGrid = 0;
+                let itemsInCurrentGrid = 0;
+
+                products.forEach(([slug, product]) => {
+                    const card = document.createElement('div');
+                    card.className = 'plant-card';
+
+                    const image = product.images && product.images.length > 0
+                        ? product.images[0]
+                        : 'https://via.placeholder.com/300x300?text=No+Image';
+
+                    let discountBadge = '';
+                    if (product.oldPrice && product.price) {
+                        const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                        discountBadge = `<span class="discount-badge">${discount}% OFF</span>`;
+                    }
+
+                    card.innerHTML = `
+                    ${discountBadge}
+                    <img src="${image}" alt="${product.name}" />
+                    <div class="btn-content">
+                        <p class="card-title">${product.name}</p>
+                        <div class="price">
+                            ₹${product.price} ${product.oldPrice ? `<del>₹${product.oldPrice}</del>` : ''}
+                        </div>
+                        <button class="btn-product" type="button">View Product</button>
+                    </div>
+                `;
+
+                    if (grids[currentGrid]) {
+                        grids[currentGrid].appendChild(card);
+                        itemsInCurrentGrid++;
+
+                        if (itemsInCurrentGrid >= productsPerGrid) {
+                            currentGrid++;
+                            itemsInCurrentGrid = 0;
+                        }
+                    }
+                });
+
+                console.log(`✅ Rendered ${products.length} plants in index.html section`);
+
+                // Add click events to dynamically created plant cards
+                if (typeof window.handleClick === 'function') {
+                    section.querySelectorAll(".btn-product").forEach((btn) => {
+                        btn.addEventListener("click", window.handleClick);
+                    });
+
+                    section.querySelectorAll(".plant-card img").forEach((img) => {
+                        img.style.cursor = "pointer";
+                        img.addEventListener("click", window.handleClick);
+                    });
+                }
+            }
+        </script>
+
+        <!-- ✅ GLOBAL CLICK EVENTS (For static HTML elements) -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                setTimeout(() => {
+                    console.log('🚀 Initializing global click events...');
+
+                    // Generate productMap
+                    if (typeof window.generateProductMap === 'function') {
+                        window.generateProductMap();
+                        console.log('✅ ProductMap generated');
+                    }
+
+                    // Add click events to ALL existing elements
+                    if (typeof window.handleClick === 'function') {
+                        // Product cards (Best Sellers, Category cards, etc.)
+                        document.querySelectorAll(".btn-product").forEach((btn) => {
+                            btn.addEventListener("click", window.handleClick);
+                        });
+
+                        document.querySelectorAll(".product-card img, .category-card img, .plant-card img, .pot-card img").forEach((img) => {
+                            img.style.cursor = "pointer";
+                            img.addEventListener("click", window.handleClick);
+                        });
+
+                        console.log('✅ Global click events added to all cards');
+                    } else {
+                        console.error('❌ handleClick function not found!');
+                    }
+
+                    console.log('🎉 Index page initialization complete!');
+                }, 300);
+            });
+
+            //banner scroll
+            document.addEventListener("DOMContentLoaded", () => {
+                const scroll = document.querySelector(".banner-scroll");
+                const items = document.querySelector(".banner-items");
+
+                if (scroll && items) {
+                    // Duplicate content for seamless infinite scroll
+                    const clone = items.cloneNode(true);
+                    scroll.appendChild(clone);
+                }
+
+                // Tooltip outside click close
+                document.addEventListener("click", (e) => {
+                    if (!e.target.closest(".info-icon")) {
+                        document.querySelectorAll(".tooltip").forEach((tooltip) => {
+                            tooltip.style.opacity = "0";
+                            tooltip.style.transform = "translateX(-50%) scale(0)";
+                        });
+                    }
+                });
+
+                console.log("✅ Seamless Delivery Banner Ready (No reverse)");
+            });
+
+        </script>
+
+</body>
+
+</html>

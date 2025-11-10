@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Plants - GrowPlants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon"
+        href="https://res.cloudinary.com/dszy67wp5/image/upload/v1753527438/ChatGPT_Image_Jul_26_2025_04_13_53_PM_rwtuqx.png"
+        type="image/png">
+    <link rel="stylesheet" href="Products.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <!-- Logo -->
+            <a href="index.html">
+                <img src="https://res.cloudinary.com/dszy67wp5/image/upload/v1753528745/ChatGPT_Image_Jul_26_2025_04_09_12_PM_uzuhjd.png"
+                    class="logo" alt="Grow Plants Logo">
+            </a>
+
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div id="suggestions"></div>
+
+            </div>
+
+
+            <!-- Menu Items -->
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="menu-item dropdown">
+                    <a href="pots.html">Pots & Planters <span class="arrow"></span></a>
+                </li>
+
+                <li><a href="products.html">Plants</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Icons -->
+            <div class="nav-icons">
+                <a href="cart.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/000000/shopping-cart.png" alt="Cart" />
+                </a>
+                <a href="my account.html">
+                    <img src="https://img.icons8.com/ios-glyphs/30/000000/user.png" alt="Profile"
+                        onclick="openProfile()" style="cursor:pointer;" />
+                </a>
+
+                <!-- 🌙 Dark Mode Toggle Icon -->
+                <img src="https://img.icons8.com/ios-glyphs/30/000000/moon-symbol.png" id="themeToggle" alt="Dark Mode"
+                    style="cursor:pointer;" />
+            </div>
+
+        </nav>
+    </header>
+
+    <section class="section-white">
+        <div class="section-header">
+            <h2>Best Deals </h2>
+        </div>
+        <!-- JavaScript automatically grids create karega -->
+    </section>
+
+
+    <!-- Main Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>GrowPlants</h3>
+                <p>Bringing the future of gardening to your home with technology-enhanced plants and accessories.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html">Plants</a></li>
+                    <li><a href="pots.html">Pots</a></li>
+                    <li><a href="index.html">Seeds</a></li>
+                    <li><a href="index.html">Gardening Tools</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="footer-section">
+                <h3>Nursery</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="about.html">Careers</a></li>
+                    <li><a href="index.html">Sustainability</a></li>
+                    <li><a href="index.html">Press</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="footer-section">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="contact.html">Support</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="contact.html">Store Locator</a></li>
+                </ul>
+
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/grow_plants56/"><img
+                            src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+                    <a href="https://chat.whatsapp.com/FEpVLjc4w3V04pqYpfzCfJ?mode=ac_t">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bala Ji Nursery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="plants-data.js"></script> <!-- PEHLE YE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                console.log('🚀 Loading products dynamically...');
+
+                if (typeof window.renderAllProducts === 'function') {
+                    window.renderAllProducts();
+                }
+
+                if (typeof window.addClickEvents === 'function') {
+                    window.addClickEvents();
+                }
+
+                console.log('🎉 Products loaded successfully!');
+            }, 150);
+        });
+    </script>
+    <script src="products.js"></script> <!-- PHIR YE -->
+    <script src="pots-data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
